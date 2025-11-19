@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pardhu Avula | Full-Stack Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral with Indigo Accent (BG: gray-50, Cards: white, Text: gray-800, Accent: indigo-600) -->
+    <!-- Application Structure Plan: A single-page application with a sticky top navigation for smooth scrolling to thematic sections (Home, About, Skills, Projects, Certifications, Contact). This structure is chosen over a linear CV format to allow non-linear, task-oriented exploration (e.g., a recruiter can jump directly to "Projects" or "Skills"). Key interactions include filtering the skills chart, and a master-detail view for projects, all powered by vanilla JS to maintain a fast, single-page experience. -->
+    <!-- Visualization & Content Choices: Skills (CV) -> Goal: Compare -> Viz: Interactive Radar Chart -> Interaction: Filter buttons (All, Languages, etc.) update chart data -> Justification: Visualizes skill "shape" interactively, more engaging than a list -> Library: Chart.js. Projects (CV) -> Goal: Organize/Detail -> Viz: HTML Card Grid (Master) + HTML Detail View -> Interaction: Click card button to populate detail view via JS -> Justification: Classic SPA master-detail pattern, keeps user on-page -> Library: Vanilla JS + Tailwind. Certifications (CV) -> Goal: Show Growth -> Viz: HTML/CSS Vertical Timeline -> Interaction: Hover states -> Justification: Tells a *story* of learning progression -> Library: HTML + Tailwind. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-link {
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: #4f46e5; /* indigo-600 */
+        }
+        .nav-active {
+            color: #4f46e5; /* indigo-600 */
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <a href="#home" class="text-2xl font-bold text-indigo-600">Pardhu Avula</a>
+            </div>
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="nav-link text-gray-600" data-section="home">Home</a>
+                <a href="#about" class="nav-link text-gray-600" data-section="about">About</a>
+                <a href="#skills" class="nav-link text-gray-600" data-section="skills">Skills</a>
+                <a href="#projects" class="nav-link text-gray-600" data-section="projects">Projects</a>
+                <a href="#certs" class="nav-link text-gray-600" data-section="certs">Certifications</a>
+                <a href="#contact" class="nav-link text-gray-600" data-section="contact">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="mobile-menu-btn" class="text-gray-700 focus:outline-none">
+                    <span class="w-6 h-1 bg-gray-700 block mb-1"></span>
+                    <span class="w-6 h-1 bg-gray-700 block mb-1"></span>
+                    <span class="w-6 h-1 bg-gray-700 block"></span>
+                </button>
+            </div>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute top-full left-0 right-0">
+            <a href="#home" class="block text-center py-3 px-6 text-gray-700 hover:bg-indigo-50" data-section="home">Home</a>
+            <a href="#about" class="block text-center py-3 px-6 text-gray-700 hover:bg-indigo-50" data-section="about">About</a>
+            <a href="#skills" class="block text-center py-3 px-6 text-gray-700 hover:bg-indigo-50" data-section="skills">Skills</a>
+            <a href="#projects" class="block text-center py-3 px-6 text-gray-700 hover:bg-indigo-50" data-section="projects">Projects</a>
+            <a href="#certs" class="block text-center py-3 px-6 text-gray-700 hover:bg-indigo-50" data-section="certs">Certifications</a>
+            <a href="#contact" class="block text-center py-3 px-6 text-gray-700 hover:bg-indigo-50" data-section="contact">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center justify-center bg-white px-6 py-20">
+            <div class="text-center max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-4">Pardhu Avula</h1>
+                <p class="text-2xl md:text-3xl font-medium text-indigo-600 mb-8">Full-Stack Developer & AI Enthusiast</p>
+                <p class="text-lg text-gray-600 mb-12">
+                    Welcome to my interactive portfolio. This application is a dynamic representation of my CV, designed to showcase my skills in action. Explore my projects, analyze my technical abilities, and see how I build efficient, data-driven solutions.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <a href="https://github.com/PardhuAvula" target="_blank" class="px-8 py-3 bg-gray-800 text-white font-medium rounded-lg shadow-md hover:bg-gray-900 transition duration-300">
+                        View GitHub
+                    </a>
+                    <a href="https://linkedin.com/in/pardhu-avula" target="_blank" class="px-8 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow-md hover:bg-indigo-700 transition duration-300">
+                        View LinkedIn
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-24 px-6">
+            <div class="container mx-auto max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-6 text-gray-900">About Me</h2>
+                <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-16">
+                    This section provides context on who I am as a developer and student. It highlights my core soft skills, my agile work style, and my current educational foundation in Computer Science and Engineering.
+                </p>
+                <div class="grid md:grid-cols-2 gap-12 items-start">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-indigo-600 mb-4">My Approach</h3>
+                        <p class="text-gray-700 leading-relaxed">
+                            I am a results-oriented Computer Science student with a passion for building practical solutions to real-world problems. My CV highlights my ability to blend clean engineering with practical execution, focusing on speed, accuracy, and user-first performance.
+                            <br><br>
+                            I thrive in collaborative environments, leveraging an agile work style and strong problem-solving skills to deliver measurable results. I'm driven by a curiosity for new technologies, particularly in the realms of full-stack development and Generative AI.
+                        </p>
+                    </div>
+                    <div class="space-y-8">
+                        <div class="bg-white p-8 rounded-lg shadow-lg">
+                            <h3 class="text-2xl font-bold text-indigo-600 mb-4">Core Competencies</h3>
+                            <ul class="space-y-2">
+                                <li class="flex items-center text-gray-700"><span class="text-indigo-500 mr-3">●</span>Problem-Solving</li>
+                                <li class="flex items-center text-gray-700"><span class="text-indigo-500 mr-3">●</span>Team Collaboration</li>
+                                <li class="flex items-center text-gray-700"><span class="text-indigo-500 mr-3">●</span>Agile Work Style</li>
+                                <li class="flex items-center text-gray-700"><span class="text-indigo-500 mr-3">●</span>Ethical Decisions</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-lg">
+                            <h3 class="text-2xl font-bold text-indigo-600 mb-4">Education</h3>
+                            <p class="text-gray-700 font-semibold">Bachelor of Technology - CSE</p>
+                            <p class="text-gray-600 mb-2">Lovely Professional University (Since Aug 2023)</p>
+                            <p class="text-gray-700 font-semibold">Intermediate (79.2%)</p>
+                            <p class="text-gray-600 mb-2">Sri Chaitanya Junior College (2020 - 2022)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-24 px-6 bg-white">
+            <div class="container mx-auto max-w-5xl">
+                <h2 class="text-4xl font-bold text-center mb-6 text-gray-900">Technical Skills Dashboard</h2>
+                <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-12">
+                    Explore my technical abilities. The interactive chart below visualizes my skills across different categories. Use the buttons to filter the chart and focus on specific areas of my expertise.
+                </p>
+                <div class="flex justify-center flex-wrap gap-3 mb-8">
+                    <button class="skill-btn px-5 py-2 rounded-full font-medium bg-indigo-600 text-white" data-filter="all">All Skills</button>
+                    <button class="skill-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="languages">Languages</button>
+                    <button class="skill-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="frameworks">Frameworks & Tools</button>
+                    <button class="skill-btn px-5 py-2 rounded-full font-medium bg-gray-200 text-gray-700" data-filter="soft">Soft Skills</button>
+                </div>
+                <div class="relative w-full max-w-2xl mx-auto h-96 md:h-[500px]">
+                    <canvas id="skillChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-24 px-6">
+            <div class="container mx-auto max-w-6xl">
+                <h2 class="text-4xl font-bold text-center mb-6 text-gray-900">Project Showcase</h2>
+                <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-16">
+                    Here are my key projects. Each one demonstrates my ability to build complete applications. Click 'View Details' on any project to see a breakdown of the problem, the solution, and the technologies I used.
+                </p>
+                <div class="grid md:grid-cols-3 gap-8 mb-12">
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <div class="p-6 flex-grow">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Cope up - Learning Platform</h3>
+                            <p class="text-gray-600 mb-4">A platform to help students learn, access resources, and monitor progress.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full">PHP</span>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full">MySQL</span>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full">Bootstrap</span>
+                                <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full">JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-50">
+                            <button class="project-btn w-full px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow-md hover:bg-indigo-700 transition duration-300" data-project="copeup">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <div class="p-6 flex-grow">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Active Aura - Fitness Website</h3>
+                            <p class="text-gray-600 mb-4">A dynamic platform for sharp fitness guidance and targeted workout plans.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">WordPress</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">HTML</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">CSS</span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-3 py-1 rounded-full">Responsive Design</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-50">
+                            <button class="project-btn w-full px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow-md hover:bg-indigo-700 transition duration-300" data-project="activeaura">View Details</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <div class="p-6 flex-grow">
+                            <h3 class="text-2xl font-bold text-gray-900 mb-3">Fuel Tracking System</h3>
+                            <p class="text-gray-600 mb-4">A system to solve real problems, cut inefficiency, and deliver measurable results.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-1 rounded-full">PHP</span>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-1 rounded-full">MySQL</span>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-1 rounded-full">REST APIs</span>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-3 py-1 rounded-full">HTML/CSS</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-50">
+                            <button class="project-btn w-full px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow-md hover:bg-indigo-700 transition duration-300" data-project="fueltracker">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="project-detail" class="bg-white p-8 md:p-12 rounded-lg shadow-2xl transition-all duration-500 ease-in-out" style="display: none; opacity: 0; transform: translateY(20px);">
+                    <div id="project-detail-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="certs" class="py-24 px-6 bg-white">
+            <div class="container mx-auto max-w-4xl">
+                <h2 class="text-4xl font-bold text-center mb-6 text-gray-900">Learning & Certifications</h2>
+                <p class="text-lg text-gray-600 text-center max-w-3xl mx-auto mb-16">
+                    My commitment to learning is ongoing. This timeline shows my certification history, highlighting a journey from core programming fundamentals to specialized skills in web design and Generative AI.
+                </p>
+                <div class="relative">
+                    <div class="absolute left-1/2 -translate-x-1/2 w-1 h-full bg-indigo-200 rounded-full"></div>
+                    
+                    <div class="timeline-item mb-12 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="z-10 flex items-center justify-center w-8 h-8 bg-indigo-600 rounded-full shadow-xl text-white font-bold">1</div>
+                        <div class="order-1 bg-indigo-50 rounded-lg shadow-xl w-5/12 px-6 py-4">
+                            <p class="text-gray-500 text-sm">Nov 2023</p>
+                            <h3 class="font-bold text-indigo-800 text-lg">Responsive Web Design</h3>
+                            <p class="text-gray-700 text-sm">freeCodeCamp (300 hrs)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item mb-12 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="z-10 flex items-center justify-center w-8 h-8 bg-indigo-600 rounded-full shadow-xl text-white font-bold">2</div>
+                        <div class="order-1 bg-indigo-50 rounded-lg shadow-xl w-5/12 px-6 py-4">
+                            <p class="text-gray-500 text-sm">Apr 2024</p>
+                            <h3 class="font-bold text-indigo-800 text-lg">C Programming</h3>
+                            <p class="text-gray-700 text-sm">CSE pathashala</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item mb-12 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="z-10 flex items-center justify-center w-8 h-8 bg-indigo-600 rounded-full shadow-xl text-white font-bold">3</div>
+                        <div class="order-1 bg-indigo-50 rounded-lg shadow-xl w-5/12 px-6 py-4">
+                            <p class="text-gray-500 text-sm">Aug 2025</p>
+                            <h3 class="font-bold text-indigo-800 text-lg">Building Generative AI Apps (No Code)</h3>
+                            <p class="text-gray-700 text-sm">Infosys Springboard</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item mb-12 flex justify-between flex-row-reverse items-center w-full left-timeline">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="z-10 flex items-center justify-center w-8 h-8 bg-indigo-600 rounded-full shadow-xl text-white font-bold">4</div>
+                        <div class="order-1 bg-indigo-50 rounded-lg shadow-xl w-5/12 px-6 py-4">
+                            <p class="text-gray-500 text-sm">Aug 2025</p>
+                            <h3 class="font-bold text-indigo-800 text-lg">Computational Theory</h3>
+                            <p class="text-gray-700 text-sm">Infosys Springboard</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item mb-12 flex justify-between items-center w-full right-timeline">
+                        <div class="order-1 w-5/12"></div>
+                        <div class="z-10 flex items-center justify-center w-8 h-8 bg-indigo-600 rounded-full shadow-xl text-white font-bold">5</div>
+                        <div class="order-1 bg-indigo-50 rounded-lg shadow-xl w-5/12 px-6 py-4">
+                            <p class="text-gray-500 text-sm">Nov 2025</p>
+                            <h3 class="font-bold text-indigo-800 text-lg">C++ Programming</h3>
+                            <p class="text-gray-700 text-sm">Skill-up (simplilearn)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-24 px-6 bg-gray-800 text-white">
+            <div class="container mx-auto max-w-3xl text-center">
+                <h2 class="text-4xl font-bold mb-6">Get In Touch</h2>
+                <p class="text-lg text-gray-300 mb-12">
+                    I'm actively seeking new opportunities and collaborations. Feel free to reach out via email, phone, or connect with me on social media.
+                </p>
+                <div class="flex flex-wrap justify-center gap-8">
+                    <a href="mailto:avulapardhu01@gmail.com" class="text-lg hover:text-indigo-300 transition duration-300">
+                        <span class="block text-2xl mb-1">✉️</span>
+                        avulapardhu01@gmail.com
+                    </a>
+                    <a href="tel:+917569087735" class="text-lg hover:text-indigo-300 transition duration-300">
+                        <span class="block text-2xl mb-1">📞</span>
+                        +91 7569087735
+                    </a>
+                    <a href="https://linkedin.com/in/pardhu-avula" target="_blank" class="text-lg hover:text-indigo-300 transition duration-300">
+                        <span class="block text-2xl mb-1">🔗</span>
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/PardhuAvula" target="_blank" class="text-lg hover:text-indigo-300 transition duration-300">
+                        <span class="block text-2xl mb-1">🐙</span>
+                        GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-gray-400 py-6 px-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Pardhu Avula. Built as an interactive portfolio application.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const skillsData = {
+                all: {
+                    labels: ['C++', 'JavaScript', 'Python', 'PHP', 'HTML/CSS', 'NodeJS', 'React', 'MySQL', 'MongoDB', 'Problem-Solving', 'Teamwork', 'Agile'],
+                    data: [8, 9, 7, 8, 10, 7, 8, 9, 7, 10, 9, 8]
+                },
+                languages: {
+                    labels: ['C++', 'JavaScript', 'Python', 'PHP'],
+                    data: [8, 9, 7, 8]
+                },
+                frameworks: {
+                    labels: ['HTML/CSS', 'NodeJS', 'React', 'MySQL', 'MongoDB'],
+                    data: [10, 7, 8, 9, 7]
+                },
+                soft: {
+                    labels: ['Problem-Solving', 'Ethical Decisions', 'Team Collaboration', 'Agile Work style'],
+                    data: [10, 9, 9, 8]
+                }
+            };
+
+            let skillChart;
+            const ctx = document.getElementById('skillChart');
+            if (ctx) {
+                const chartCtx = ctx.getContext('2d');
+                skillChart = new Chart(chartCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Proficiency',
+                            data: [],
+                            backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                            borderColor: 'rgba(79, 70, 229, 1)',
+                            pointBackgroundColor: 'rgba(79, 70, 229, 1)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgba(79, 70, 229, 1)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.r !== null) {
+                                            label += context.parsed.r + ' / 10';
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 10,
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                },
+                                angleLines: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                },
+                                pointLabels: {
+                                    font: {
+                                        size: 13,
+                                        family: 'Inter, sans-serif'
+                                    },
+                                    color: '#374151'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function updateSkillChart(filter = 'all') {
+                if (!skillChart) return;
+                const data = skillsData[filter];
+                if (data) {
+                    skillChart.data.labels = data.labels;
+                    skillChart.data.datasets[0].data = data.data;
+                    skillChart.update();
+                }
+
+                document.querySelectorAll('.skill-btn').forEach(btn => {
+                    if (btn.dataset.filter === filter) {
+                        btn.classList.add('bg-indigo-600', 'text-white');
+                        btn.classList.remove('bg-gray-200', 'text-gray-700');
+                    } else {
+                        btn.classList.remove('bg-indigo-600', 'text-white');
+                        btn.classList.add('bg-gray-200', 'text-gray-700');
+                    }
+                });
+            }
+            
+            updateSkillChart('all');
+
+            document.querySelectorAll('.skill-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    updateSkillChart(btn.dataset.filter);
+                });
+            });
+
+            const projectsData = {
+                copeup: {
+                    title: 'Cope up - Learning Platform',
+                    description: 'A platform built to push students to learn, access study resources, and monitor progress. Designed to keep students engaged, accelerate learning, and make academic progress measurable, actionable, and effortless.',
+                    problem: 'Students lacked a single, engaging platform to track academic progress and access curated study materials effectively.',
+                    solution: 'Created a responsive, data-driven platform with PHP for backend logic and MySQL for data storage. Integrated APIs to ensure seamless communication between different services.',
+                    tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'MySQL', 'PHP', 'API Integration'],
+                    links: [
+                        { name: 'GitHub', url: 'https://github.com/PardhuAvula' }
+                    ]
+                },
+                activeaura: {
+                    title: 'Active Aura - Fitness Website',
+                    description: 'A dynamic platform built to deliver sharp fitness guidance and targeted workout plans. Crafted to streamline navigation, driving users to explore structured training programs and powerful wellness content.',
+                    problem: 'Users needed a clear, responsive, and easy-to-navigate source for specialized fitness guidance, which generic blogs failed to provide.',
+                    solution: 'Developed a responsive website on WordPress, customizing templates to create a streamlined user experience. Focused heavily on responsive design to ensure accessibility on all devices.',
+                    tech: ['WordPress', 'FreeHostPro', 'HTML', 'CSS', 'Responsive Design'],
+                    links: [
+                         { name: 'Live Site', url: 'http://activeaura.unaux.com/' }
+                    ]
+                },
+                fueltracker: {
+                    title: 'Fuel Tracking System',
+                    description: 'A system fabricated to solve real problems, cut inefficiency, and deliver measurable results in fuel consumption tracking. My work blends clean engineering with practical execution, focusing on speed, accuracy, and user-first performance.',
+                    problem: 'Manual or inefficient fuel tracking led to inaccurate data, financial waste, and an inability to analyze consumption patterns.',
+                    solution: 'Engineered a system using PHP and MySQL, exposing data via REST APIs. The system prioritizes speed and accuracy, allowing users to track fuel and save money with measurable results.',
+                    tech: ['PHP', 'MySQL', 'HTML', 'CSS', 'REST APIs'],
+                    links: [
+                        { name: 'GitHub', url: 'https://github.com/PardhuAvula' }
+                    ]
+                }
+            };
+
+            const projectButtons = document.querySelectorAll('.project-btn');
+            const detailContainer = document.getElementById('project-detail');
+            const detailContent = document.getElementById('project-detail-content');
+
+            projectButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const projectId = btn.dataset.project;
+                    const data = projectsData[projectId];
+
+                    if (data) {
+                        let techHtml = data.tech.map(tag => `<span class="bg-gray-200 text-gray-800 text-xs font-medium px-3 py-1 rounded-full">${tag}</span>`).join(' ');
+                        let linksHtml = data.links.map(link => `<a href="${link.url}" target="_blank" class="text-indigo-600 hover:underline font-medium">${link.name} &rarr;</a>`).join(' ');
+
+                        detailContent.innerHTML = `
+                            <h3 class="text-3xl font-bold text-gray-900 mb-4">${data.title}</h3>
+                            <p class="text-lg text-gray-600 mb-6">${data.description}</p>
+                            
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">The Problem</h4>
+                            <p class="text-gray-700 mb-6">${data.problem}</p>
+                            
+                            <h4 class="text-xl font-semibold text-gray-800 mb-2">The Solution</h4>
+                            <p class="text-gray-700 mb-6">${data.solution}</p>
+                            
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Technology Stack</h4>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                ${techHtml}
+                            </div>
+                            
+                            <h4 class="text-xl font-semibold text-gray-800 mb-3">Links</h4>
+                            <div class="flex space-x-4">
+                                ${linksHtml}
+                            </div>
+                        `;
+                        
+                        detailContainer.style.display = 'block';
+                        setTimeout(() => {
+                            detailContainer.style.opacity = '1';
+                            detailContainer.style.transform = 'translateY(0)';
+                        }, 10);
+                        
+                        detailContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+            });
+
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileNavLinks = mobileMenu.querySelectorAll('a');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('header .nav-link, #mobile-menu a');
+
+            const options = {
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.id;
+                        navLinks.forEach(link => {
+                            link.classList.remove('nav-active');
+                            if (link.dataset.section === id) {
+                                link.classList.add('nav-active');
+                            }
+                        });
+                    }
+                });
+            }, options);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
